@@ -1,30 +1,5 @@
 
 
-// Resolução dos 19 exercícios em JavaScript (Node.js 18+)
-// Como rodar:  node exercicios.js
-
-const readline = require("readline/promises");
-const { stdin: input, stdout: output } = require("process");
-const rl = readline.createInterface({ input, output });
-
-// ---------- Utilitários ----------
-const perguntar = (txt) => rl.question(txt);
-
-async function lerNumero(txt, { min = -Infinity, max = Infinity, inteiro = false } = {}) {
-  while (true) {
-    const bruto = (await perguntar(txt)).trim().replace(",", ".");
-    const n = Number(bruto);
-    if (bruto === "" || Number.isNaN(n)) { console.log("  ⚠ Digite um número válido."); continue; }
-    if (inteiro && !Number.isInteger(n)) { console.log("  ⚠ Digite um número inteiro."); continue; }
-    if (n < min || n > max) { console.log(`  ⚠ O valor deve estar entre ${min} e ${max}.`); continue; }
-    return n;
-  }
-}
-
-const brl = (v) => v.toLocaleString("pt-BR", { style: "currency", currency: "BRL" });
-const lista = (arr) => (arr.length ? arr.join(", ") : "(nenhum)");
-const intervalo = (ini, fim) => Array.from({ length: fim - ini + 1 }, (_, i) => ini + i);
-
 // ---------- 1) Aprovação em LAEC ----------
 // Critério assumido: média dos conceitos >= C (A=4, B=3, C=2, D=1) e frequência média >= 75%
 async function ex1() {
